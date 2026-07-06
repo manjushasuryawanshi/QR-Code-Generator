@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A beautiful and responsive QR Code Generator.">
+    <title>QR Code Generator</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Floating Blobs -->
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-top">
+                <h1><i class="fa-solid fa-qrcode"></i> QR Code Generator</h1>
+                <button id="theme-toggle" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+            <p>Enter text or a URL to generate your QR code</p>
+        </header>
+
+        <!-- Input Section -->
+        <section class="input-section">
+            <div class="input-group">
+                <div class="input-wrapper">
+                    <input type="text" id="qr-input" placeholder="Enter text or URL" aria-label="QR Code Input">
+                    <button class="icon-btn" id="clear-btn" aria-label="Clear input" style="display: none;" title="Clear">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <button class="icon-btn" id="copy-btn" aria-label="Copy input" style="display: none;" title="Copy">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                </div>
+                <p id="error-msg" class="error-msg">Please enter a valid text or URL</p>
+                <button id="generate-btn" class="btn primary-btn">
+                    Generate <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section class="settings-section">
+            <div class="setting-group">
+                <label for="qr-size">Size:</label>
+                <select id="qr-size" class="settings-control">
+                    <option value="128">128x128</option>
+                    <option value="180" selected>180x180</option>
+                    <option value="256">256x256</option>
+                    <option value="300">300x300</option>
+                </select>
+            </div>
+            <div class="setting-group">
+                <label for="qr-color-dark">QR Color:</label>
+                <input type="color" id="qr-color-dark" value="#1e293b" class="settings-control color-picker">
+            </div>
+            <div class="setting-group">
+                <label for="qr-color-light">Background:</label>
+                <input type="color" id="qr-color-light" value="#ffffff" class="settings-control color-picker">
+            </div>
+        </section>
+
+        <!-- QR Code Display Section (Prepared for later implementation) -->
+        <section class="qr-display-section" id="qr-display-section">
+            <div class="qr-container" id="qr-code">
+                <!-- QR Code will be injected here -->
+                <div class="placeholder-content">
+                    <i class="fa-solid fa-image"></i>
+                    <p>Your QR Code will appear here</p>
+                </div>
+            </div>
+            
+            <!-- Actions Section (Hidden by default) -->
+            <div class="action-group" id="action-group" style="display: none;">
+                <button id="download-btn" class="btn secondary-btn">
+                    Download <i class="fa-solid fa-download"></i>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Made with ❤️ using HTML, CSS & JavaScript</p>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-circle-check"></i> <span id="toast-msg">Success!</span>
+    </div>
+
+    <!-- QR Code Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
